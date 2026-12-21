@@ -1,0 +1,37 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build (no signing)
+        run: |
+          xcodebuild -project SnowNight.xcodeproj -scheme SnowNight \
+            -configuration Release -sdk iphoneos \
+            -archivePath "$PWD/build/SnowNight.xcarchive" archive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+
+      - name: Pack IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/SnowNight.xcarchive/Products/Applications/SnowNight.app build/Payload/
+          cd build && zip -r -y SnowNight.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SnowNight-ipa
+          path: build/SnowNight.ipa 
