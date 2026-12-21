@@ -1,0 +1,41 @@
+name: SnowNight
+
+options:
+  bundleIdPrefix: com.snownight
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  SnowNight:
+    type: application
+    platform: iOS
+    sources:
+      - SnowNight
+    info:
+      path: SnowNight/Info.plist
+      properties:
+        CFBundleDisplayName: 雪夜
+        UILaunchScreen: {}
+        UIBackgroundModes:
+          - audio
+        NSSupportsLiveActivities: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.snownight.shell
+        PRODUCT_NAME: SnowNight
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+
+schemes:
+  SnowNight:
+    build:
+      targets:
+        SnowNight: all
+    run:
+      config: Debug
+    archive:
+      config: Release
